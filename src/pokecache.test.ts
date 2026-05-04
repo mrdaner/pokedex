@@ -25,3 +25,24 @@ test.concurrent.each([
 
   cache.stopReapLoop();
 });
+
+
+test("cache returns undefined for missing key", () => {
+  const cache = new Cache(1000);
+
+  const result = cache.get("does-not-exist");
+
+  expect(result).toBeUndefined();
+  cache.stopReapLoop();
+});
+
+
+test("cache overwrites values for the same key", () => {
+  const cache = new Cache(1000);
+
+  cache.add("k", "first");
+  cache.add("k", "second");
+
+  expect(cache.get("k")).toBe("second");
+  cache.stopReapLoop();
+});
